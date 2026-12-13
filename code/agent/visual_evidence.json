@@ -1,0 +1,347 @@
+{
+ "evidence_source": "assistant_frame_review",
+ "note": "Stills reviewed in full; videos sampled once per second (finer where timing mattered).",
+ "rules": {
+  "nashik_top_crop": {
+   "nashik-scooping-parlour-1931441694681199": {
+    "meets": false,
+    "observation": "The served image is the full uncropped photo; its lower part shows a Sambhajinagar (MAHAVEER NAGAR CIDCO) address."
+   }
+  },
+  "cost_ownership_breakdown": {
+   "ai-cost-ownership-2699190287187759": {
+    "meets": true,
+    "observation": "Artwork reads 'See spend by team, project or key where available'; the CTA is Learn More."
+   },
+   "ai-spend-visibility-29895819873336825": {
+    "meets": false,
+    "observation": "Artwork traces spend by provider and model, not team, project or key; CTA is Request a demo."
+   }
+  },
+  "provider_and_model_breakdown": {
+   "ai-spend-visibility-29895819873336825": {
+    "meets": true,
+    "observation": "Artwork reads 'Trace changes by provider and model'; the CTA is Request a demo."
+   },
+   "ai-cost-ownership-2699190287187759": {
+    "meets": false,
+    "observation": "Artwork uses team, project or key, not provider and model; CTA is Learn More."
+   }
+  },
+  "white_shoe_sku": {
+   "air-monarch-on-and-off-field-1362780035846833": {
+    "meets": true,
+    "observation": "White upper with a contrasting navy Swoosh."
+   },
+   "air-monarch-work-3422506447952881": {
+    "meets": false,
+    "observation": "The image shows the all-black shoe."
+   }
+  },
+  "black_shoe_sku": {
+   "air-monarch-work-3422506447952881": {
+    "meets": true,
+    "observation": "The image shows the all-black shoe."
+   },
+   "air-monarch-on-and-off-field-1362780035846833": {
+    "meets": false,
+    "observation": "The image shows the white shoe."
+   }
+  },
+  "dark_device": {
+   "android-trade-in-1059952120380116": {
+    "meets": true,
+    "observation": "Dark device front-and-back hero."
+   },
+   "iphone-trade-in-1446205074020714": {
+    "meets": false,
+    "observation": "Silver device front-and-back render."
+   }
+  },
+  "light_silver_device": {
+   "iphone-trade-in-1446205074020714": {
+    "meets": true,
+    "observation": "Light silver device hero."
+   },
+   "android-trade-in-1059952120380116": {
+    "meets": false,
+    "observation": "Dark device hero."
+   }
+  },
+  "single_oolong_cup": {
+   "tiramisu-teas-1-1714832280077078-01": {
+    "meets": true,
+    "observation": "One cocoa-topped Da Hong Pao cup with an ingredient inset."
+   },
+   "tiramisu-teas-1-1714832280077078-02": {
+    "meets": false,
+    "observation": "Two served drinks, both matcha."
+   }
+  },
+  "both_matcha_cups": {
+   "tiramisu-teas-1-1714832280077078-02": {
+    "meets": true,
+    "observation": "Both matcha drinks are shown, including the green-topped cup."
+   },
+   "tiramisu-teas-1-1714832280077078-01": {
+    "meets": false,
+    "observation": "A single oolong cup."
+   }
+  },
+  "consideration_route_question": {
+   "discover-kangoo-28046608111677272": {
+    "meets": true,
+    "observation": "Caption asks whether the Kangoo E-Tech electric could work for the next route; CTA is Learn More."
+   },
+   "kangoo-electric-test-drive-958576530566999": {
+    "meets": false,
+    "observation": "A Book Now direct dealer booking, not the consideration page."
+   }
+  },
+  "trim_in_artwork": {
+   "kangoo-electric-test-drive-958576530566999": {
+    "meets": true,
+    "observation": "Artwork reads 'RENAULT KANGOO E-TECH ELECTRIC'; CTA is Book Now with a participating dealer invitation."
+   },
+   "discover-kangoo-28046608111677272": {
+    "meets": false,
+    "observation": "Artwork reads only 'KANGOO VAN' and the CTA is Learn More."
+   }
+  },
+  "single_dark_red_in_hand": {
+   "stack-leatherette-fit-and-finish-2566306807184176-03": {
+    "meets": true,
+    "observation": "One image of a hand holding the dark-red case with the camera cutout visible."
+   },
+   "stack-leatherette-fit-and-finish-2566306807184176-01+gallery": {
+    "meets": false,
+    "observation": "An eight-image gallery whose cover shows several colours."
+   }
+  },
+  "full_case_gallery": {
+   "stack-leatherette-fit-and-finish-2566306807184176-01+gallery": {
+    "meets": true,
+    "observation": "Card 1 shows several case colours; card 3 is the dark-red case in hand."
+   },
+   "stack-leatherette-fit-and-finish-2566306807184176-03": {
+    "meets": false,
+    "observation": "A stand-alone single image."
+   }
+  },
+  "anchoring_safety_headline": {
+   "free-kit-family-context-1336231831609815": {
+    "meets": true,
+    "observation": "Headline 'Anchoring furniture keeps homes safer' with a model-check caption; no tilt demonstration."
+   },
+   "wall-anchoring-general-959169843241535-preview-1881889356124209": {
+    "meets": false,
+    "observation": "The tilted-dresser demonstration with no headline in the image."
+   }
+  },
+  "tilted_dresser_demo": {
+   "wall-anchoring-general-959169843241535-preview-1881889356124209": {
+    "meets": true,
+    "observation": "Tilted dresser with open drawers."
+   },
+   "free-kit-family-context-1336231831609815": {
+    "meets": false,
+    "observation": "The dresser is upright with drawers closed."
+   }
+  },
+  "general_pdf_cover": {
+   "api-platform-guide-908447204974668": {
+    "meets": true,
+    "observation": "General 'API Platform Engineering' cover with no Financial Services label."
+   },
+   "api-platform-finserv-guide-4126846444292440": {
+    "meets": false,
+    "observation": "Cover reads 'Platform Engineering for Financial Services'."
+   }
+  },
+  "finserv_pdf_cover": {
+   "api-platform-finserv-guide-4126846444292440": {
+    "meets": true,
+    "observation": "Cover reads 'Platform Engineering for Financial Services'."
+   },
+   "api-platform-guide-908447204974668": {
+    "meets": false,
+    "observation": "General cover without the Financial Services edition name."
+   }
+  },
+  "samsung_presents_intro": {
+   "fold8-quick-share-2640137879781161": {
+    "meets": true,
+    "observation": "'Samsung presents' is on screen from 00:00 to about 00:02.",
+    "visible_from_ms": 0,
+    "visible_until_ms": 2000
+   }
+  },
+  "quick_share_label": {
+   "fold8-quick-share-2640137879781161": {
+    "meets": true,
+    "observation": "A Fold8 screen labelled 'Quick Share' is shown from about 00:10 to 00:12.",
+    "visible_from_ms": 10000
+   }
+  },
+  "unpriced_same_phones": {
+   "bring-your-phone-video-1001434886017838": {
+    "meets": true,
+    "observation": "'Same phones. New plan.' is shown from 00:02; the $25 price first appears near 00:08.",
+    "visible_from_ms": 2000,
+    "forbidden_from_ms": 8000,
+    "forbidden": "the $25 price is shown",
+    "visible_until_ms": 6000
+   }
+  },
+  "price_and_qualifier_legible": {
+   "bring-your-phone-video-1001434886017838": {
+    "meets": true,
+    "observation": "The $25 starting price and 'for 4 lines' are both legible from about 00:09.",
+    "visible_from_ms": 9000
+   }
+  },
+  "silent_gift_search_cut": {
+   "secret-santa-shushing-santa-10s-4489686971290814": {
+    "meets": true,
+    "observation": "Graphic cut: the gift promise and 'Search Cadbury Secret Santa' are on screen within the first second.",
+    "visible_from_ms": 0
+   },
+   "secret-santa-jeff-6s-1654608049659933": {
+    "meets": false,
+    "observation": "A live performer presents the booth."
+   }
+  },
+  "live_booth_sign_and_board": {
+   "secret-santa-jeff-6s-1654608049659933": {
+    "meets": true,
+    "observation": "The Postal Service sign and the presenter's purple gift board are visible from about 00:02 to 00:05.",
+    "visible_from_ms": 2000,
+    "visible_until_ms": 5000
+   },
+   "secret-santa-shushing-santa-10s-4489686971290814": {
+    "meets": false,
+    "observation": "Animated-only card with no booth sign or presenter."
+   }
+  },
+  "setup_dialog_with_trigger_fields": {
+   "automate-release-notes-1123269653856922": {
+    "meets": true,
+    "observation": "The New automation dialog with Trigger, Time of day and Day of week is shown from 00:04 to 00:06.",
+    "visible_from_ms": 4000,
+    "visible_until_ms": 7000
+   }
+  },
+  "generated_draft_with_highlights": {
+   "automate-release-notes-1123269653856922": {
+    "meets": true,
+    "observation": "The generated release notes draft with its Highlights section is visible from about 00:10.5.",
+    "visible_from_ms": 10500
+   }
+  },
+  "wrapper_in_first_second": {
+   "creme-bars-6s-1071196952278470": {
+    "meets": true,
+    "observation": "The Salted Caramel Creme wrapper is legible from 00:00.",
+    "visible_from_ms": 0
+   },
+   "creme-bars-15s-1419606686685883": {
+    "meets": false,
+    "observation": "The first second shows a rider with the flavour name not legible."
+   }
+  },
+  "rider_holding_bar": {
+   "creme-bars-15s-1419606686685883": {
+    "meets": true,
+    "observation": "A train rider holds the bar from the opening shot.",
+    "visible_from_ms": 0
+   },
+   "creme-bars-6s-1071196952278470": {
+    "meets": false,
+    "observation": "The opening is a hand and bar against a blurred train; no rider is shown."
+   }
+  },
+  "group_chat_problem_first": {
+   "tools-that-fit-15s-2671352843267916": {
+    "meets": true,
+    "observation": "The group-chat shift problem is shown at 00:00, before the prompt.",
+    "visible_from_ms": 0,
+    "visible_until_ms": 1000
+   }
+  },
+  "shift_schedule_result": {
+   "tools-that-fit-15s-2671352843267916": {
+    "meets": true,
+    "observation": "The populated weekly shift schedule is visible from 00:06.",
+    "visible_from_ms": 6000
+   }
+  },
+  "shared_meal_table": {
+   "grocery-feeding-a-household-1075967455322605": {
+    "meets": true,
+    "observation": "The shared meal table is on screen from 00:06 to 00:12.",
+    "visible_from_ms": 6000,
+    "visible_until_ms": 12000
+   },
+   "grocery-fiber-staples-1651592216504856": {
+    "meets": false,
+    "observation": "No shared meal table appears."
+   }
+  },
+  "solo_counter_sequence": {
+   "grocery-fiber-staples-1651592216504856": {
+    "meets": true,
+    "observation": "Solo kitchen-counter shots from 00:05.",
+    "visible_from_ms": 5000,
+    "visible_until_ms": 12000
+   },
+   "grocery-feeding-a-household-1075967455322605": {
+    "meets": false,
+    "observation": "The family table version."
+   }
+  },
+  "presenter_at_open_laptop": {
+   "demo-first-review-1533986461599660": {
+    "meets": true,
+    "observation": "Opens on the presenter at an open laptop.",
+    "visible_from_ms": 0
+   },
+   "review-agent-work-faster-1594766782215046": {
+    "meets": false,
+    "observation": "Opens on the green-sweater discussion shot with no laptop."
+   }
+  },
+  "green_sweater_no_laptop": {
+   "review-agent-work-faster-1594766782215046": {
+    "meets": true,
+    "observation": "Opens on the green-sweater discussion shot, laptop out of frame.",
+    "visible_from_ms": 0
+   },
+   "demo-first-review-1533986461599660": {
+    "meets": false,
+    "observation": "Opens on the presenter at an open laptop."
+   }
+  },
+  "payment_links_title_card": {
+   "get-paid-without-code-956203527035969": {
+    "meets": true,
+    "observation": "Purple 'Start selling in minutes with payment links' card is readable from about 00:21.",
+    "visible_from_ms": 21000
+   },
+   "share-a-payment-link-1683921193299585": {
+    "meets": false,
+    "observation": "Presenter and checkout footage; no purple Payment Links title card."
+   }
+  },
+  "checkout_and_method_list": {
+   "share-a-payment-link-1683921193299585": {
+    "meets": true,
+    "observation": "A checkout with a payment-method list is shown from about 00:21.",
+    "visible_from_ms": 21000
+   },
+   "get-paid-without-code-956203527035969": {
+    "meets": false,
+    "observation": "Shows a Buy card with card logos but no payment-method list."
+   }
+  }
+ }
+}

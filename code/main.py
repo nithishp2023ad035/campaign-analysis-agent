@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import json
 import sqlite3
 import sys
@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent.creative_eligibility import (
     evaluate_delivery_creative_eligibility
 )
+from agent.creative_rules import CREATIVE_RULES
 from agent.performance_analyzer import analyze_case
 from agent.allocation_engine import (
     allocate_budget,
@@ -106,6 +107,14 @@ def build_decision_metrics(request, performance):
                     else "unavailable"
                 )
             }
+        elif objective == "max_confirmed_outcomes":
+            primary = {
+                "name": 'max_confirmed_outcomes',
+                "value": placement["qualifying_outcomes"],
+                "unit": 'count',
+                "status": placement["primary_status"]
+            }
+
         else:
             primary = {
                 "name": "cost_per_outcome",
@@ -127,6 +136,8 @@ def build_decision_metrics(request, performance):
         metrics.append({
             "ad_variant_id": ad_id,
             "scope": {"scope_id": scope_id},
+            "spend_usd": placement["spend_usd"],
+            "qualifying_outcomes": placement["qualifying_outcomes"],
             "primary": primary,
             "secondary": secondary
         })
@@ -144,13 +155,19 @@ def build_evidence_refs(
     refs = []
     seen = set()
 
-    def add(source_id, detail):
-        if source_id and source_id not in seen:
+    def add(source_id, detail, extend=False):
+        if not source_id:
+            return
+
+        key = (str(source_id), str(detail)) if extend else str(source_id)
+
+        if key not in seen:
             refs.append({
                 "source_id": str(source_id),
                 "detail": str(detail)
             })
-            seen.add(source_id)
+            seen.add(key)
+            seen.add(str(source_id))
 
     case_id = request["case_id"]
 
@@ -214,6 +231,46 @@ def build_evidence_refs(
                 f"status: {secondary.get('status')}."
             )
 
+    # Creative decisions: the signed rule and what was observed
+    labels = {
+        "manual_visual_review": "Manual visual review",
+        "assistant_frame_review": "AI frame review",
+        "ad_record": "Ad record",
+    }
+    limit_reasons = dict(zip(
+        tables["limits"]["limit_id"],
+        tables["limits"]["reason"]
+    ))
+
+    for result in creative.get("eligibility_results", []):
+        status = result.get("eligibility_status")
+        limit_id = result.get("limit_id")
+
+        if result.get("limit_status") == "blocked":
+            add(
+                limit_id,
+                f"Zero spend approved for {result['ad_id']} in "
+                f"{result['scope_id']}: {limit_reasons.get(limit_id)}"
+            )
+            continue
+
+        if status == "unrestricted":
+            continue
+
+        add(
+            limit_id,
+            f"Signed requirement: {limit_reasons.get(limit_id)}"
+        )
+
+        source = labels.get(result.get("evidence_source"), "No review")
+
+        add(
+            result["ad_id"],
+            f"{source}; {result['delivery_id']} is {status}: "
+            f"{result['reason']}",
+            extend=True
+        )
+
     # Approved ad-limit evidence
     for candidate in allocation.get("qualified_candidates", []):
         limit = candidate.get("ad_limit", {})
@@ -274,15 +331,6 @@ def build_creative_recommendations(
         []
     )
 
-    element_map = {
-        "working_pickup_time_selector": "pickup-time selector",
-        "order_ahead_within_4_seconds": "video opening",
-        "jbl_training_story": "video footage",
-        "jbl_fit_placement": "product demonstration",
-        "setup_dialog_with_trigger_fields": "product demonstration",
-        "generated_draft_with_highlights": "generated output",
-    }
-
     for result in eligibility_results:
 
         status = result.get("eligibility_status")
@@ -293,23 +341,32 @@ def build_creative_recommendations(
         ):
             continue
 
+        # A zero cap (stock, slots) is not something a creative
+        # edit can fix, so it gets no creative recommendation.
+        if result.get("limit_status") == "blocked":
+            continue
+
         ad_id = result.get("ad_id")
         delivery_id = result.get("delivery_id")
         limit_id = result.get("limit_id")
         required_screen = result.get("required_screen")
         reason = result.get("reason", "")
 
-        element = element_map.get(
-            required_screen,
-            "delivered creative"
-        )
+        if required_screen in CREATIVE_RULES:
+            _, element, fix = CREATIVE_RULES[required_screen]
+        else:
+            element = "delivered creative"
+            fix = "Review the signed placement requirement."
 
         if status == "ineligible":
 
+            proposed_change = f"{fix} Observed: {reason}"
+
+        elif reason.startswith("The played window"):
+
             proposed_change = (
-                "Correct the delivered creative to satisfy "
-                "the signed placement requirement. "
-                + reason
+                "Obtain the playback segment records for this "
+                "delivery before approving this creative. " + reason
             )
 
         else:

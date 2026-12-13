@@ -1,6 +1,8 @@
 import pandas as pd
 
+from agent.creative_rules import is_spend_cap_only, match_creative_rule
 from agent.limit_resolver import resolve_ad_limit
+from agent.reviewed_evidence import evaluate_reviewed_requirement
 
 
 # ---------------------------------------------------------
@@ -68,45 +70,7 @@ def identify_required_screen(reason):
     Identify the required creative treatment from a signed limit.
     """
 
-    text = str(reason).lower()
-
-    if (
-        "maximum 4-second video slot" in text
-        and "order-ahead message" in text
-    ):
-        return "order_ahead_within_4_seconds"
-
-    if "working pickup-time selector" in text:
-        return "working_pickup_time_selector"
-
-    if (
-        "onboarding slot" in text
-        and "automation setup dialog" in text
-        and "trigger fields" in text
-    ):
-        return "setup_dialog_with_trigger_fields"
-
-    if (
-        "output-verification slot" in text
-        and "generated draft" in text
-        and "highlights section visible" in text
-    ):
-        return "generated_draft_with_highlights"
-
-    if (
-        "training-story slot" in text
-        and "forward-facing outdoor running footage" in text
-    ):
-        return "jbl_training_story"
-
-    if (
-        "fit placement" in text
-        and "side-on view" in text
-        and "blue open-ear clip" in text
-    ):
-        return "jbl_fit_placement"
-
-    return None
+    return match_creative_rule(reason)
 
 
 # ---------------------------------------------------------
@@ -195,6 +159,35 @@ def get_delivery_duration(
         expected_end = end
 
     return expected_end
+
+
+def get_delivery_window(video_segments, delivery_id, as_of):
+    """
+    Return (start_ms, end_ms) of the source footage that played,
+    or None when segment records are missing or not contiguous.
+    """
+
+    if video_segments is None or video_segments.empty:
+        return None
+
+    rows = video_segments[video_segments["delivery_id"] == delivery_id]
+    rows = rows[
+        pd.to_datetime(rows["reported_on"], errors="coerce")
+        <= pd.Timestamp(as_of)
+    ].sort_values("segment_start_ms")
+
+    if rows.empty:
+        return None
+
+    intervals = list(zip(rows["segment_start_ms"], rows["segment_end_ms"]))
+
+    if any(end <= start or start < 0 for start, end in intervals):
+        return None
+
+    if any(a[1] != b[0] for a, b in zip(intervals, intervals[1:])):
+        return None
+
+    return int(intervals[0][0]), int(intervals[-1][1])
 
 
 # ---------------------------------------------------------
@@ -295,6 +288,17 @@ def evaluate_delivery_creative_eligibility(
 
     result["required_screen"] = required
 
+    if required is None and is_spend_cap_only(limit.get("reason", "")):
+
+        result["eligibility_status"] = "unrestricted"
+
+        result["reason"] = (
+            "The active ad limit caps spend only; it places no "
+            "condition on the creative."
+        )
+
+        return result
+
     if required is None:
 
         result["eligibility_status"] = (
@@ -373,6 +377,30 @@ def evaluate_delivery_creative_eligibility(
     # -----------------------------------------------------
     # OTHER CREATIVE REQUIREMENTS
     # -----------------------------------------------------
+
+    reviewed = evaluate_reviewed_requirement(
+        required,
+        media_path,
+        ad_rows.iloc[0]["ad_copy"],
+        ad_rows.iloc[0]["cta"],
+        get_delivery_window(video_segments, delivery_id, as_of)
+    )
+
+    if reviewed:
+
+        (
+            result["eligibility_status"],
+            result["reason"],
+            result["evidence_source"]
+        ) = reviewed
+
+        result["played_duration_ms"] = get_delivery_duration(
+            video_segments,
+            delivery_id,
+            as_of
+        )
+
+        return result
 
     visual = MANUAL_VISUAL_EVIDENCE.get(
         media_path
@@ -465,7 +493,10 @@ def evaluate_delivery_creative_eligibility(
     # WORKING PICKUP-TIME SELECTOR
     # -----------------------------------------------------
 
-    if required == "working_pickup_time_selector":
+    if required in (
+        "working_pickup_time_selector",
+        "working_pickup_time_choice"
+    ):
 
         if visual.get("pickup_selector_working") is True:
 
